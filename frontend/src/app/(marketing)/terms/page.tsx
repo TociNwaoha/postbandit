@@ -126,7 +126,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-xl font-semibold text-[#091528]">9. Data and Content Deletion</h2>
             <p className="mt-2">
-              PostBandit uses a process-then-delete workflow for video files. Uploaded or imported video files are processed and then deleted from our servers after export and publication. If you cancel your subscription, your account data is retained for 90 days before permanent deletion. You may request immediate deletion by emailing postbanditsupport@gmail.com. OAuth tokens for connected social platforms are encrypted at rest and deleted immediately when you disconnect a platform or delete your account.
+              PostBandit uses a process-then-delete workflow for video files. Uploaded or imported video files are processed and then deleted from our servers after export and publication. You can delete your account in Settings, or ask us to delete your account and associated data by emailing postbanditsupport@gmail.com. We will confirm your request within 30 days and delete your account data once it is confirmed, except where we must keep limited records to meet legal obligations. Backups are overwritten on their normal cycle. OAuth tokens for connected social platforms are encrypted at rest and deleted immediately when you disconnect a platform or delete your account.
             </p>
           </section>
 

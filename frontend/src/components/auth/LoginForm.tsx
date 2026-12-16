@@ -134,6 +134,7 @@ export function LoginForm({ googleEnabled = false }: LoginFormProps) {
             <GoogleIcon className="h-4 w-4 shrink-0" />
             Continue with Google
           </Button>
+          <p className="mt-3 text-xs text-[#4A6080]">Sign in with Google uses your name, email and profile picture to create your account. See our <a href="/privacy" className="underline">Privacy Policy</a>.</p>
         </>
       )}
     </Card>

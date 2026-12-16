@@ -115,6 +115,7 @@ export function SignupForm({ googleEnabled, betaAccessCode, cardBetaInvite = fal
       <p className="mt-2 text-sm text-[#4A6080]">Start posting from one dashboard in minutes.</p>
 
       {googleEnabled ? (
+        <>
         <button
           type="button"
           onClick={handleGoogle}
@@ -124,6 +125,8 @@ export function SignupForm({ googleEnabled, betaAccessCode, cardBetaInvite = fal
           <GoogleIcon className="h-4 w-4 shrink-0" />
           {googleLoading ? "Connecting..." : "Continue with Google"}
         </button>
+        <p className="mt-3 text-xs text-[#4A6080]">Sign in with Google uses your name, email and profile picture to create your account. See our <a href="/privacy" className="underline">Privacy Policy</a>.</p>
+        </>
       ) : null}
 
       <div className="my-5 flex items-center gap-3 text-xs uppercase tracking-[0.08em] text-[#7A94B0]">

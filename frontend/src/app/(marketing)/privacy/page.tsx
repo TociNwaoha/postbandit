@@ -44,6 +44,11 @@ export default function PrivacyPage() {
           </section>
 
           <section>
+            <h2 className="text-xl font-semibold text-[#091528]">Google user data (Sign in with Google)</h2>
+            <p className="mt-2">When you choose Sign in with Google, we receive your name, email address, and profile picture from Google. We use this only to create and secure your PostBandit account and to identify you when you sign in. Sign in with Google does not give PostBandit access to your Gmail, Drive, Calendar, or other Google services. We do not sell Google user data, use it for advertising, or share it with third parties except service providers that host PostBandit on our behalf, or where required by law. We do not use Google user data to train generalized AI or machine-learning models. You can revoke access at <a className="underline" href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. You can delete your account in Settings, or ask us to delete your account and associated data by emailing postbanditsupport@gmail.com. We will confirm your request within 30 days and delete your account data once it is confirmed, except where we must keep limited records to meet legal obligations. Backups are overwritten on their normal cycle. PostBandit&apos;s use and transfer to any other app of information received from Google APIs will adhere to the <a className="underline" href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+          </section>
+
+          <section>
             <h2 className="text-xl font-semibold text-[#091528]">2. How We Use Your Information</h2>
             <p className="mt-2">
               We use your information to provide, operate, and maintain the Service; process your subscription and manage billing; publish content to your connected social accounts; generate AI-powered clip suggestions, captions, and social copy; send transactional emails; monitor and improve Service performance; detect and prevent fraud and security incidents; respond to support requests; and comply with legal obligations.
@@ -70,7 +75,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-xl font-semibold text-[#091528]">4. Data Retention</h2>
             <p className="mt-2">
-              Source video files are deleted after processing and export. Transcripts and clip data are retained while your account is active. Publish history is retained while your account is active. OAuth tokens are deleted when you disconnect the platform or delete your account. Account data after cancellation is retained for 90 days, then permanently deleted. Payment records are retained for 7 years (legal/tax requirement). Usage logs are retained for 12 months.
+              Source video files are deleted after processing and export. Transcripts and clip data are retained while your account is active. Publish history is retained while your account is active. OAuth tokens are deleted when you disconnect the platform or delete your account. You can delete your account in Settings, or ask us to delete your account and associated data by emailing postbanditsupport@gmail.com. We will confirm your request within 30 days and delete your account data once it is confirmed, except where we must keep limited records to meet legal obligations. Backups are overwritten on their normal cycle. Payment records are retained for 7 years (legal/tax requirement). Usage logs are retained for 12 months.
             </p>
           </section>
 

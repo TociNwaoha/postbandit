@@ -668,7 +668,7 @@ export function LandingPage({
             <Link href="/refunds" className="transition hover:text-[rgba(255,255,255,0.84)]">
               Refund Policy
             </Link>
-            <a href="#" className="transition hover:text-[rgba(255,255,255,0.84)]">
+            <a href="mailto:postbanditsupport@gmail.com" className="transition hover:text-[rgba(255,255,255,0.84)]">
               Support
             </a>
           </div>
