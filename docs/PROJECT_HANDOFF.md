@@ -21,7 +21,7 @@ The app also includes:
 Local repo:
 
 ```bash
-cd /Users/tocinwaoha/Projects/clipbandit
+cd ~/Projects/clipbandit
 ```
 
 Primary branch:
@@ -58,11 +58,12 @@ git commit -m "type: concise summary" -m "Detailed engineering context."
 Production VPS:
 
 ```text
-Host: 147.93.6.2
+SSH alias: postbandit-prod
 Path: /opt/clipbandit
-User: root
-SSH key: ~/.ssh/iqbandit_deploy
 ```
+
+The address, user and key for `postbandit-prod` live only in `~/.ssh/config` on the
+deploy machine. Never commit them; this repository is public.
 
 Production app URLs:
 
@@ -75,14 +76,14 @@ Backend internal health: http://127.0.0.1:8000/health
 SSH command:
 
 ```bash
-ssh -i ~/.ssh/iqbandit_deploy root@147.93.6.2
+ssh postbandit-prod
 ```
 
 Deploy an exact commit:
 
 ```bash
 RELEASE_SHA=<commit_sha>
-ssh -i ~/.ssh/iqbandit_deploy root@147.93.6.2 "set -e
+ssh postbandit-prod "set -e
 cd /opt/clipbandit
 git fetch origin main
 git checkout main
@@ -98,7 +99,7 @@ bash tools/deploy_guard.sh
 For frontend-only deploys:
 
 ```bash
-ssh -i ~/.ssh/iqbandit_deploy root@147.93.6.2 "set -e
+ssh postbandit-prod "set -e
 cd /opt/clipbandit
 git fetch origin main
 git checkout main
@@ -113,7 +114,7 @@ curl -s -o /dev/null -w 'postbandit.com: %{http_code}\n' https://postbandit.com
 For backend migrations, run Alembic inside Docker on the VPS:
 
 ```bash
-ssh -i ~/.ssh/iqbandit_deploy root@147.93.6.2 "set -e
+ssh postbandit-prod "set -e
 cd /opt/clipbandit
 docker compose exec -T backend alembic upgrade head
 docker compose exec -T postgres psql -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\" -tAc 'select version_num from alembic_version;'
@@ -262,13 +263,13 @@ cd backend && alembic heads
 Migration status on VPS:
 
 ```bash
-ssh -i ~/.ssh/iqbandit_deploy root@147.93.6.2 "cd /opt/clipbandit && docker compose exec -T postgres psql -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\" -tAc 'select version_num from alembic_version;'"
+ssh postbandit-prod "cd /opt/clipbandit && docker compose exec -T postgres psql -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\" -tAc 'select version_num from alembic_version;'"
 ```
 
 Manual cleanup dry-runs on VPS:
 
 ```bash
-ssh -i ~/.ssh/iqbandit_deploy root@147.93.6.2 "cd /opt/clipbandit && docker compose exec -T backend python3 - <<'PY'
+ssh postbandit-prod "cd /opt/clipbandit && docker compose exec -T backend python3 - <<'PY'
 from app.worker.tasks.cleanup import sweep_export_retention_impl, sweep_content_queue_asset_retention_impl
 print(sweep_export_retention_impl(dry_run=True))
 print(sweep_content_queue_asset_retention_impl(dry_run=True))
@@ -278,7 +279,7 @@ PY"
 Manual analytics task:
 
 ```bash
-ssh -i ~/.ssh/iqbandit_deploy root@147.93.6.2 "cd /opt/clipbandit && docker compose exec -T backend python3 - <<'PY'
+ssh postbandit-prod "cd /opt/clipbandit && docker compose exec -T backend python3 - <<'PY'
 from app.worker.tasks.analytics import refresh_post_analytics
 print(refresh_post_analytics.run(batch_size=50, lookback_days=30))
 PY"

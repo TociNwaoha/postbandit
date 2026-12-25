@@ -3,7 +3,7 @@
 Paste this at the start of a deploy session. You are the ONLY agent with merge rights to
 `main` and the ONLY agent with VPS access.
 
-Production: `root@147.93.6.2`, path `/opt/clipbandit`. Real users, live Stripe
+Production: SSH alias `postbandit-prod` (defined in `~/.ssh/config`, never in git), path `/opt/clipbandit`. Real users, live Stripe
 subscriptions, running video jobs.
 
 ## Survey before merging anything
